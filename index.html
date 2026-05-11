@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Casal Entregas</title>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
+}
+
+body{
+  min-height:100vh;
+  color:white;
+  overflow:hidden;
+  position:relative;
+  background:#080808;
+}
+
+/* FUNDO FUMAÇA */
+
+.smoke{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  z-index:-2;
+}
+
+.smoke span{
+  position:absolute;
+  bottom:-200px;
+  background:rgba(255,255,255,0.06);
+  border-radius:50%;
+  filter:blur(45px);
+  animation:subir linear infinite;
+}
+
+.smoke span:nth-child(1){
+  width:280px;
+  height:280px;
+  left:10%;
+  animation-duration:18s;
+}
+
+.smoke span:nth-child(2){
+  width:350px;
+  height:350px;
+  left:30%;
+  animation-duration:24s;
+  animation-delay:2s;
+}
+
+.smoke span:nth-child(3){
+  width:220px;
+  height:220px;
+  left:55%;
+  animation-duration:16s;
+  animation-delay:4s;
+}
+
+.smoke span:nth-child(4){
+  width:320px;
+  height:320px;
+  left:75%;
+  animation-duration:22s;
+  animation-delay:1s;
+}
+
+.smoke span:nth-child(5){
+  width:260px;
+  height:260px;
+  left:45%;
+  animation-duration:20s;
+  animation-delay:3s;
+}
+
+@keyframes subir{
+
+  0%{
+    transform:translateY(0) scale(1);
+    opacity:0;
+  }
+
+  20%{
+    opacity:1;
+  }
+
+  100%{
+    transform:translateY(-120vh) scale(1.8);
+    opacity:0;
+  }
+
+}
+
+body::after{
+  content:'';
+  position:fixed;
+  inset:0;
+  background:linear-gradient(
+    135deg,
+    rgba(0,0,0,0.82),
+    rgba(10,10,10,0.9)
+  );
+  z-index:-1;
+}
+
+/* HEADER */
+
+header{
+  background:linear-gradient(90deg,#ff9800,#ff5722);
+  padding:25px;
+  text-align:center;
+  font-size:32px;
+  font-weight:bold;
+  box-shadow:0 4px 25px rgba(255,87,34,0.4);
+  animation:brilho 2s infinite alternate;
+}
+
+@keyframes brilho{
+  from{
+    filter:brightness(1);
+  }
+  to{
+    filter:brightness(1.15);
+  }
+}
+
+.sub{
+  margin-top:10px;
+  font-size:15px;
+  opacity:0.9;
+}
+
+/* CONTAINER */
+
+.container{
+  max-width:650px;
+  margin:auto;
+  padding:20px;
+}
+
+.card{
+  background:rgba(255,255,255,0.07);
+  backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,0.1);
+  padding:25px;
+  border-radius:28px;
+  margin-top:25px;
+  box-shadow:0 10px 40px rgba(0,0,0,0.5);
+  animation:subirCard 1s ease;
+}
+
+@keyframes subirCard{
+  from{
+    opacity:0;
+    transform:translateY(40px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* INPUTS */
+
+label{
+  font-size:15px;
+  font-weight:bold;
+}
+
+input{
+  width:100%;
+  padding:17px;
+  margin-top:10px;
+  margin-bottom:18px;
+  border:none;
+  border-radius:16px;
+  background:#222;
+  color:white;
+  font-size:16px;
+  outline:none;
+  transition:0.3s;
+}
+
+input:focus{
+  background:#2c2c2c;
+  transform:scale(1.02);
+  box-shadow:0 0 15px rgba(255,152,0,0.3);
+}
+
+/* BOTÕES */
+
+button{
+  width:100%;
+  padding:18px;
+  border:none;
+  border-radius:18px;
+  font-size:18px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.calcular{
+  background:linear-gradient(90deg,#ff9800,#ff5722);
+  color:white;
+  box-shadow:0 6px 25px rgba(255,87,34,0.5);
+}
+
+.calcular:hover{
+  transform:scale(1.03);
+}
+
+#btnWhatsapp{
+  background:linear-gradient(90deg,#00c853,#25D366);
+  color:white;
+  margin-top:15px;
+  display:none;
+  box-shadow:0 6px 25px rgba(37,211,102,0.5);
+}
+
+#btnWhatsapp:hover{
+  transform:scale(1.03);
+}
+
+/* RESULTADO */
+
+.resultado{
+  margin-top:20px;
+}
+
+.info{
+  background:rgba(255,255,255,0.08);
+  padding:22px;
+  border-radius:22px;
+  line-height:2;
+  font-size:21px;
+  border:1px solid rgba(255,255,255,0.1);
+  animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+  0%{
+    transform:scale(1);
+  }
+  50%{
+    transform:scale(1.01);
+  }
+  100%{
+    transform:scale(1);
+  }
+}
+
+.badge{
+  margin-top:22px;
+  text-align:center;
+  font-size:14px;
+  opacity:0.85;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="smoke">
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+
+<header>
+  🚚 Casal Entregas
+
+  <div class="sub">
+    Entregas rápidas com preço justo
+  </div>
+</header>
+
+<div class="container">
+
+  <div class="card">
+
+    <label>📍 Local de coleta</label>
+
+    <input
+      type="text"
+      id="origem"
+      placeholder="Digite o endereço de coleta"
+    >
+
+    <label>🏁 Local de entrega</label>
+
+    <input
+      type="text"
+      id="destino"
+      placeholder="Digite o endereço de entrega"
+    >
+
+    <button
+      class="calcular"
+      onclick="calcularRota()"
+    >
+      CALCULAR ENTREGA
+    </button>
+
+    <div
+      class="resultado"
+      id="resultado"
+    ></div>
+
+    <button id="btnWhatsapp">
+      SOLICITAR NO WHATSAPP
+    </button>
+
+    <div class="badge">
+      ⚡ Atendimento rápido • 🚀 Entrega segura • 🛵 Coleta imediata
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+async function buscarCoordenadas(endereco){
+
+  const url =
+  `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=br&q=` +
+  encodeURIComponent(endereco);
+
+  const resposta = await fetch(url,{
+    headers:{
+      'Accept-Language':'pt-BR'
+    }
+  });
+
+  const dados = await resposta.json();
+
+  if(!dados || !dados.length){
+
+    throw new Error('Endereço não encontrado');
+
+  }
+
+  return{
+    lat:parseFloat(dados[0].lat),
+    lon:parseFloat(dados[0].lon),
+    nome:dados[0].display_name
+  };
+
+}
+
+async function calcularRota(){
+
+  const origem =
+  document.getElementById('origem').value.trim();
+
+  const destino =
+  document.getElementById('destino').value.trim();
+
+  if(!origem || !destino){
+
+    alert('Preencha os endereços');
+
+    return;
+
+  }
+
+  try{
+
+    document.getElementById('resultado').innerHTML = `
+
+      <div class="info">
+        🚚 Calculando rota...
+      </div>
+
+    `;
+
+    const origemCoord =
+    await buscarCoordenadas(origem);
+
+    const destinoCoord =
+    await buscarCoordenadas(destino);
+
+    const rotaUrl =
+
+    `https://router.project-osrm.org/route/v1/driving/` +
+
+    `${origemCoord.lon},${origemCoord.lat};` +
+
+    `${destinoCoord.lon},${destinoCoord.lat}` +
+
+    `?overview=false&alternatives=false&steps=false&geometries=geojson`;
+
+    const rota = await fetch(rotaUrl);
+
+    const dadosRota = await rota.json();
+
+    if(
+      !dadosRota.routes ||
+      !dadosRota.routes.length
+    ){
+
+      throw new Error('Erro na rota');
+
+    }
+
+    const metros =
+    dadosRota.routes[0].distance;
+
+    const distanciaKm =
+    metros / 1000;
+
+    const duracao =
+    dadosRota.routes[0].duration / 60;
+
+    const valor =
+    4.99 + (distanciaKm * 1.40);
+
+    document.getElementById('resultado').innerHTML = `
+
+      <div class="info">
+
+        🛣 Distância:
+        <b>${distanciaKm.toFixed(1)} km</b>
+
+        <br>
+
+        ⏱ Tempo estimado:
+        <b>${Math.round(duracao)} min</b>
+
+        <br>
+
+        💰 Valor:
+        <b>R$ ${valor.toFixed(2)}</b>
+
+      </div>
+
+    `;
+
+    /* WHATSAPP */
+
+    const numero = '5511940344289';
+
+    const mensagem =
+
+`🚚 NOVA SOLICITAÇÃO - CASAL ENTREGAS
+
+📍 Coleta:
+${origemCoord.nome}
+
+🏁 Entrega:
+${destinoCoord.nome}
+
+🛣 Distância:
+${distanciaKm.toFixed(1)} km
+
+⏱ Tempo:
+${Math.round(duracao)} min
+
+💰 Valor:
+R$ ${valor.toFixed(2)}`;
+
+    const linkWhatsapp =
+
+`https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;
+
+    const btn =
+    document.getElementById('btnWhatsapp');
+
+    btn.style.display = 'block';
+
+    btn.onclick = ()=>{
+
+      window.open(linkWhatsapp,'_blank');
+
+    };
+
+  }catch(erro){
+
+    console.log(erro);
+
+    document.getElementById('resultado').innerHTML = `
+
+      <div class="info">
+        ❌ Não foi possível calcular esta rota
+      </div>
+
+    `;
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
